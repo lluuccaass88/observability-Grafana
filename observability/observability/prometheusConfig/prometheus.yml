@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 30s         # Intervalo padrão de coleta das métricas (a cada 30 segundos)
+  evaluation_interval: 30s     # Intervalo padrão de avaliação das regras (a cada 30 segundos)
+
+scrape_configs:                # Lista de configurações de coleta (scrape) dos targets
+  - job_name: 'api-observability'      # Nome do job (aparece nas métricas)
+    metrics_path: "/actuator/prometheus"   # Caminho de onde as métricas serão expostas pela aplicação
+    scrape_interval: 15s         # Intervalo específico para coletar desse job (a cada 15 segundos)
+    static_configs:              # Definição estática dos endpoints a serem monitorados
+      - targets: [ 'host.docker.internal:8080' ]  # Lista de alvos (endereços) a serem coletados
+        labels:                  # Rótulos adicionais que serão adicionados às métricas desse target
+          application: "api-aplicacao"    # Nome da aplicação monitorada (costuma ser útil na identificação)
