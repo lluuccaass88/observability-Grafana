@@ -1,19 +1,32 @@
-version: '3.8'
-
-networks:
-  network:
-    driver: bridge
-volumes:
-  prometheus_data:
-
 services:
   prometheus:
-    container_name: prometheus
     image: prom/prometheus:latest
+    container_name: prometheus
     volumes:
       - ./prometheusConfig/prometheus.yml:/etc/prometheus/prometheus.yml
-      - prometheus_data:/prometheus
-    networks:
-      - network
     ports:
-      - 9090:9090
+      - "9090:9090"
+    networks:
+      - observability
+
+  api:
+    build: .
+    container_name: api
+    ports:
+      - "8080:8080"
+    networks:
+      - observability
+
+  grafana:
+    container_name: grafana
+    image: grafana/grafana:latest
+    networks:
+      - observability
+    ports:
+      - 3000:3000
+
+networks:
+  observability:
+    driver: bridge
+
+

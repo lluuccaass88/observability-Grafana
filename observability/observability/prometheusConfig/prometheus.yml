@@ -1,12 +1,12 @@
-global:
-  scrape_interval: 30s         # Intervalo padrão de coleta das métricas (a cada 30 segundos)
-  evaluation_interval: 30s     # Intervalo padrão de avaliação das regras (a cada 30 segundos)
+global:                                   # Configuração global das regras do Prometheus
+  scrape_interval: 15s                    # Intervalo padrão para coleta de métricas de todos os targets (a cada 15 segundos)
+  evaluation_interval: 30s                # Intervalo para avaliação das regras do Prometheus (a cada 30 segundos)
 
-scrape_configs:                # Lista de configurações de coleta (scrape) dos targets
-  - job_name: 'api-observability'      # Nome do job (aparece nas métricas)
-    metrics_path: "/actuator/prometheus"   # Caminho de onde as métricas serão expostas pela aplicação
-    scrape_interval: 15s         # Intervalo específico para coletar desse job (a cada 15 segundos)
-    static_configs:              # Definição estática dos endpoints a serem monitorados
-      - targets: [ 'host.docker.internal:8080' ]  # Lista de alvos (endereços) a serem coletados
-        labels:                  # Rótulos adicionais que serão adicionados às métricas desse target
-          application: "api-aplicacao"    # Nome da aplicação monitorada (costuma ser útil na identificação)
+scrape_configs:                           # Lista de configurações de targets a serem monitorados
+  - job_name: 'api-observability'         # Nome do job (aparece nas métricas do Prometheus)
+    metrics_path: /actuator/prometheus    # Caminho da aplicação onde as métricas estão expostas
+    static_configs:                       # Definição estática dos alvos (endpoints) a serem monitorados
+      - targets:                          # Lista dos hosts e portas de onde o Prometheus irá coletar as métricas
+          - api:8080                      # Host e porta da aplicação a ser monitorada
+        labels:                           # Rótulos adicionais atribuídos a cada métrica coletada desse target
+          application: "api-observabilidade" # Rótulo informando nome da aplicação monitorada
